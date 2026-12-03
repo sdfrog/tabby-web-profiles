@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run unit, syntax and package checks
+        run: npm run check
+
+      - name: Build the npm tarball
+        run: npm pack
+
+      - name: Build the manual-install zip
+        run: |
+          mkdir -p release
+          cp tabby-web-profiles-*.tgz release/
+          VERSION="${GITHUB_REF_NAME#v}"
+          zip -r "release/tabby-web-profiles-${VERSION}.zip" \
+            index.js lib README.md LICENSE package.json
+
+      - name: Write checksums
+        run: |
+          cd release
+          sha256sum *.tgz *.zip > SHA256SUMS.txt
+
+      - name: Publish the GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
+          generate_release_notes: true

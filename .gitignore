@@ -1,0 +1,27 @@
+# Dependencies and build output
+node_modules/
+dist/
+release/
+*.tgz
+*.zip
+package-lock.json
+
+# Local research and archived one-off debug scripts
+research/
+test/archive/
+
+# Test fixtures generated locally
+test/https-key.pem
+test/https-cert.pem
+test/*.pid
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and local environment
+*.log
+.env
+.env.*

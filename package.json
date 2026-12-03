@@ -1,0 +1,42 @@
+{
+  "name": "tabby-web-profiles",
+  "version": "1.0.0",
+  "description": "Save web pages as Tabby connection profiles with optional login/password autofill.",
+  "keywords": [
+    "tabby-plugin",
+    "tabby",
+    "browser",
+    "profiles",
+    "autofill",
+    "password",
+    "web"
+  ],
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node scripts/test.js",
+    "lint": "node scripts/check-syntax.js",
+    "check:package": "node scripts/check-package.js",
+    "check": "npm test && npm run lint && npm run check:package",
+    "pack": "npm pack",
+    "prepublishOnly": "npm run check"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "author": "sdfrog",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sdfrog/tabby-web-profiles.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sdfrog/tabby-web-profiles/issues"
+  },
+  "homepage": "https://github.com/sdfrog/tabby-web-profiles#readme"
+}
